@@ -192,13 +192,31 @@ contains
 
     ! coszen(nlndgrid, ntime): cosine of solar zenith angle
 
-    status = nf_inq_varid(ncid, "COSZEN", varid)
-    if (status /= nf_noerr) call handle_err(status, "COSZEN")
+!    status = nf_inq_varid(ncid, "COSZEN", varid)
+!    if (status /= nf_noerr) call handle_err(status, "COSZEN")
 
-    start2 = (/ 1, strt-1 /)
-    status = nf_get_vara_double(ncid, varid, start2, count2, coszen_mod)
-    if (status /= nf_noerr) call handle_err(status, "coszen_mod")
+!    start2 = (/ 1, strt-1 /)
+!    status = nf_get_vara_double(ncid, varid, start2, count2, coszen_mod)
+!    if (status /= nf_noerr) call handle_err(status, "coszen_mod")
 
+
+status = nf_inq_varid(ncid, "COSZEN", varid)
+
+if (status /= nf_noerr) call handle_err(status, "COSZEN")
+
+if (strt == 1) then
+
+   start2 = (/1,1/)
+
+else
+
+   start2 = (/1,strt-1/)
+
+endif
+
+status = nf_get_vara_double(ncid, varid, start2, count2, coszen_mod)
+
+if (status /= nf_noerr) call handle_err(status, "coszen_mod")
     ! Close file
 
     status = nf_close(ncid)

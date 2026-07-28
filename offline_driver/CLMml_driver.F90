@@ -138,7 +138,17 @@ contains
        write (ext,'("CHATS_A15.clm2.h1.2007-04-01-00000.nc")')
     else if (tower_id(tower_num) == 'UMBSmw') then
        write (ext,'("clm50d30wspinsp_US-UMB_WOZNIAK.clm2.h1.",i4.4,".nc")') yr
-    else
+    else if (tower_id(tower_num) == 'SERC66') then
+       write (ext,'("SERC66.SERC66.transient.clm2.h1.",i4.4,"-",i2.2,"-01-03600.nc")') yr, mon    
+    else if (tower_id(tower_num) == 'ORNL66') then
+       write (ext,'("ORNL66.ORNL66.transient.clm2.h1.",i4.4,"-",i2.2,"-01-03600.nc")') yr, mon
+    else if (tower_id(tower_num) == 'MLBS66') then
+       write (ext,'("MLBS66.MLBS66.transient.clm2.h1.",i4.4,"-",i2.2,"-01-03600.nc")') yr, mon   
+    else if (tower_id(tower_num) == 'TALL66') then
+       write (ext,'("TALL66.TALL66.transient.clm2.h1.",i4.4,"-",i2.2,"-01-03600.nc")') yr, mon
+    else if (tower_id(tower_num) == 'HARV66') then
+       write (ext,'("HARV66.HARV66.transient.clm2.h1.",i4.4,"-",i2.2,"-01-03600.nc")') yr, mon        
+else
        write (ext,'("lp67wspinPTCLM_",a6,"_I_2000_CLM45.clm2.h1.",i4.4,".nc")') tower_id(tower_num),yr
     end if
     fin_clm = dirclm(1:len(trim(dirclm)))//tower_id(tower_num)//"/"//ext(1:len(trim(ext)))
@@ -489,9 +499,17 @@ contains
 
     status = nf_inq_varid(ncid, "TSOI", varid)
     if (status /= nf_noerr) call handle_err(status, "TSOI")
+write(iulog,*) 'DEBUG SoilInit'
 
+write(iulog,*) 'strt=',strt
+
+write(iulog,*) 'start3=',start3
     count3 = (/ 1, nlevgrnd, 1 /)
     status = nf_get_vara_double(ncid, varid, start3, count3, tsoi_loc)
+write(iulog,*) 'TSOI first=',tsoi_loc(1,1,1)
+
+write(iulog,*) 'TSOI second=',tsoi_loc(1,1,2)
+
     if (status /= nf_noerr) call handle_err(status, "tsoi_loc")
 
     ! Read H2OSOI(nlndgrid, nlevgrnd, ntime): volumetric soil water

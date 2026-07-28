@@ -1,5 +1,5 @@
 module SoilTemperatureMod
-
+  
   !-----------------------------------------------------------------------
   ! !DESCRIPTION:
   ! Calculate soil temperature. This is simplified from CLM5 to be
@@ -42,6 +42,7 @@ module SoilTemperatureMod
     ! !USES:
     use clm_time_manager, only : get_step_size
     use clm_varpar, only : nlevgrnd, nlevsno
+    use clm_varctl, only : iulog
     !
     ! !ARGUMENTS:
     implicit none
@@ -161,7 +162,9 @@ module SoilTemperatureMod
 
     do fc = 1, num_nolakec
        c = filter_nolakec(fc)
+
        call tridiag (atri(c,:), btri(c,:), ctri(c,:), rtri(c,:), utri(c,:), nlevgrnd)
+   
        t_soisno(c,1:nlevgrnd) = utri(c,1:nlevgrnd)
     end do
 
@@ -383,10 +386,17 @@ module SoilTemperatureMod
     !
 
     bet = b(1)
+   
+   if (abs(bet) < 1.e-12_r8 .or. bet /= bet) then
+
+   stop
+
+endif
+
     u(1) = r(1) / bet
     do j = 2, n
        gam(j) = c(j-1) / bet
-       bet = b(j) - a(j) * gam(j)
+       bet = b(j) - a(j) * gam(j)  
        u(j) = (r(j) - a(j) * u(j-1)) / bet
     end do
     do j = n-1, 1, -1

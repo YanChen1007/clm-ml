@@ -32,8 +32,8 @@ prgm = prgm.exe
 
 # Fortran 95 compiler
 
-cmplr = pgf90 -C -Minform=inform -Ktrap=fp -L$(LIB_NETCDF) -I$(MOD_NETCDF) -lnetcdff -lblas -llapack -lm -L/usr/lib64
-
+#cmplr = pgf90 -C -Minform=inform -Ktrap=fp -L$(LIB_NETCDF) -I$(MOD_NETCDF) -lnetcdff -lblas -llapack -lm -L/usr/lib64
+cmplr = pgf90 -g -O0 -traceback -Ktrap=fp -Mchkptr -Mchkstk -Minform=inform -L$(LIB_NETCDF) -I$(MOD_NETCDF) -lnetcdff -lblas -llapack -lm -L/usr/lib64
 # Specify module files (that all other files use). Order matters, because some files
 # are used by other files in mods list
 

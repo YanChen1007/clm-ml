@@ -263,7 +263,19 @@ contains
              dsai(p,ic) = dsai(p,ic) + sai_miss * (dsai(p,ic) / sai_err)
           end do
        end if
+       ! Find the highest leaf/stem layer
 
+       do ic = ntop(p), 1, -1
+
+          if ((dlai(p,ic)+dsai(p,ic)) > 0._r8) then
+
+             ntop(p) = ic
+
+             exit
+
+          end if
+
+       end do
        ! Find the lowest leaf/stem layer. nbot is the first layer above the
        ! ground with leaves or stems and is used to accommodate open layers
        ! beneath the bottom of the canopy. It is used mostly in radiative

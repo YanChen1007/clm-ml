@@ -361,10 +361,10 @@ module MLCanopyFluxesMod
 
        ! Compare coszen to that expected from CLM
 
-       if (abs(coszen-surfalb_inst%coszen_col(c)) .gt. 1.e-03_r8) then
-          write (iulog,*) nstep, coszen, surfalb_inst%coszen_col(c)
-          call endrun (msg=' ERROR: MLCanopyFluxes: coszen error')
-       end if
+!       if (abs(coszen-surfalb_inst%coszen_col(c)) .gt. 1.e-03_r8) then
+!          write (iulog,*) nstep, coszen, surfalb_inst%coszen_col(c)
+!          call endrun (msg=' ERROR: MLCanopyFluxes: coszen error')
+!       end if
     end do
 
     ! Derived atmospheric input

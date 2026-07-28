@@ -78,7 +78,11 @@ contains
 
     if (tower_name == 'CHATS7') clm_phys = 'CLM5_0'
     if (tower_name == 'UMBSmw') clm_phys = 'CLM5_0'
-
+    if (tower_name == 'SERC66') clm_phys = 'CLM5_0'
+    if (tower_name == 'HARV66') clm_phys = 'CLM5_0'
+    if (tower_name == 'ORNL66') clm_phys = 'CLM5_0'
+    if (tower_name == 'MLBS66') clm_phys = 'CLM5_0'
+    if (tower_name == 'TALL66') clm_phys = 'CLM5_0'
     ! Specify input and output directories
 
     diratm = ' '

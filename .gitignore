@@ -1,0 +1,44 @@
+# Compiled files
+*.o
+*.mod
+*.exe
+
+# Logs
+*.log
+compile.log
+
+# NetCDF
+*.nc
+*.nc4
+
+# Output files
+*.out
+
+# Object directory
+obj/
+
+# Executable
+prgm.exe
+
+# Temporary
+*.swp
+*~
+
+# Model outputs
+output_files/
+
+# Input forcing (can be regenerated / too large)
+input_files/tower-forcing/
+
+# Large restart/input data
+input_files/clm5_0/
+
+# namelist generated during runs
+offline_executable/nl.*
+
+# build outputs
+offline_executable/*.mod
+offline_executable/*.o
+offline_executable/obj/
+offline_executable/prgm.exe
+offline_executable/log_*

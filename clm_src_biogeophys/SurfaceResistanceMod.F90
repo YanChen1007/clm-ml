@@ -106,6 +106,7 @@ contains
        vwc_liq = max( h2osoi_liq(c,1), 1.0e-6_r8 ) / (dz(c,1) * denh2o)
        eff_por_top = max( 0.01_r8, watsat(c,1) - min(watsat(c,1), h2osoi_ice(c,1)/(dz(c,1)*denice)) )
        aird = watsat(c,1) * (sucsat(c,1)/1.e7_r8)**(1./bsw(c,1))
+       print *, 'DEBUG t_soisno=', c, t_soisno(c,1)
        d0 = 2.12e-5 * (t_soisno(c,1)/273.15)**1.75
        eps = watsat(c,1) - aird
        tort = eps * eps * (eps/watsat(c,1))**(3._r8/max(3._r8,bsw(c,1)))

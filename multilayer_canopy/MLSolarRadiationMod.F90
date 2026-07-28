@@ -123,10 +123,16 @@ contains
        betad(p,1:ncan(p),1:numrad) = 0._r8
 
        do ic = ntop(p), nbot(p) , -1
-
+  
           ! Weight reflectance and transmittance by lai and sai and calculate
           ! leaf scattering coefficient
+if (dpai(p,ic) <= 1.e-12_r8) then
 
+   write(iulog,*) 'ZERO DPAI:', p, ic, dlai(p,ic), dsai(p,ic), dpai(p,ic)
+
+   call endrun()
+
+end if
           wl = dlai(p,ic) / dpai(p,ic) ; ws = dsai(p,ic) / dpai(p,ic)
           do ib = 1, numrad
              rho(p,ic,ib) = max(rhol(patch%itype(p),ib)*wl + rhos(patch%itype(p),ib)*ws, 1.e-06_r8)
